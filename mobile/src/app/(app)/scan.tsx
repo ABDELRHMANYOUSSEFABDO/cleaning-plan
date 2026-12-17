@@ -107,6 +107,7 @@ export default function ScanScreen() {
         <CameraView
           style={StyleSheet.absoluteFill}
           facing="back"
+          mirror={false}
           enableTorch={torch}
           barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
           onBarcodeScanned={onScanned}
