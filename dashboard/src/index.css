@@ -1,0 +1,118 @@
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic design tokens — "proof of clean": cool mineral surfaces, ink actions,
+   one fresh mint for anything confirmed. amber = due, red = overdue, indigo = later. */
+:root {
+  --bg: #eef2ef;
+  --surface: #ffffff;
+  --surface-2: #e4eae6;
+  --line: #d6dfd9;
+  --fg: #0d1915;
+  --muted: #4f625a;
+  --subtle: #82938c;
+  --brand: #0d1915;
+  --brand-hover: #000000;
+  --brand-soft: #dce5e0;
+  --on-brand: #ffffff;
+  --accent: #00c389;
+  --accent-soft: #d3f5e8;
+  --accent-text: #00805a;
+  --success: #00805a;
+  --success-soft: #d3f5e8;
+  --warning: #b26b00;
+  --warning-soft: #fcefd6;
+  --danger: #d42a3a;
+  --danger-soft: #fce3e5;
+  --info: #3a55d9;
+  --info-soft: #e4e9fd;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #070f0c;
+  --surface: #0f1a16;
+  --surface-2: #16241f;
+  --line: #22332c;
+  --fg: #e6f1ec;
+  --muted: #93a8a0;
+  --subtle: #63766e;
+  --brand: #e6f1ec;
+  --brand-hover: #ffffff;
+  --brand-soft: #1c2b25;
+  --on-brand: #070f0c;
+  --accent: #2ee6ae;
+  --accent-soft: #0b3327;
+  --accent-text: #5ef0c2;
+  --success: #5ef0c2;
+  --success-soft: #0b3327;
+  --warning: #f7b84b;
+  --warning-soft: #2e220b;
+  --danger: #ff6b76;
+  --danger-soft: #3a1418;
+  --info: #8ca0ff;
+  --info-soft: #151d3d;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-slide-in: slide-in 1.2s ease-out;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); background: var(--accent-soft); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-bg text-fg font-sans text-sm; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  .tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+  ::selection { background: var(--accent-soft); }
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

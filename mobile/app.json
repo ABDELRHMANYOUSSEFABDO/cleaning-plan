@@ -1,0 +1,82 @@
+{
+  "expo": {
+    "name": "Cleaning Plan",
+    "slug": "cleaning-plan",
+    "scheme": "cleaningplan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.orderking.cleaningplan",
+      "infoPlist": {
+        "NSCameraUsageDescription": "The camera reads the QR code at each room door to confirm a cleaning."
+      }
+    },
+    "android": {
+      "package": "com.orderking.cleaningplan",
+      "adaptiveIcon": {
+        "backgroundColor": "#0D1915",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": false
+        }
+      ],
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "The camera reads the QR code at each room door to confirm a cleaning.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#00C389"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Cleaning Plan to attach a photo as proof of a cleaning.",
+          "cameraPermission": "Allow Cleaning Plan to take a proof photo of a cleaned room.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#EEF2EF",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#070F0C"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "backgroundColor": "#F3F0E8",
+    "extra": {
+      "supportsRTL": true
+    }
+  }
+}
