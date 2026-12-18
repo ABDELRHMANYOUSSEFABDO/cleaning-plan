@@ -11,8 +11,8 @@ A QR scan app for cleaning staff, a REST API and an admin dashboard, built as on
 
 ## 🎥 Videos
 
-- **Walkthrough (4–5 min):** _add link here_
-- **Strength Showcase (2–3 min):** _add link here_
+- **Walkthrough (4:55):** [videos/walkthrough.mp4](videos/walkthrough.mp4) · [▶ play on GitHub](https://github.com/ABDELRHMANYOUSSEFABDO/cleaning-plan/blob/main/videos/walkthrough.mp4)
+- **Strength Showcase — Mobile Application (2:16):** [videos/mobile-showcase.mp4](videos/mobile-showcase.mp4) · [▶ play on GitHub](https://github.com/ABDELRHMANYOUSSEFABDO/cleaning-plan/blob/main/videos/mobile-showcase.mp4)
 
 ## 🔑 Test credentials (created by the seed script)
 
