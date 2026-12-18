@@ -5,7 +5,7 @@
 
 create or replace function public.current_role_name()
 returns public.app_role
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = public, extensions
 as $$
   select coalesce(
     nullif(auth.jwt() ->> 'user_role', '')::public.app_role,
@@ -15,7 +15,7 @@ $$;
 
 create or replace function public.is_admin()
 returns boolean
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = public, extensions
 as $$
   select coalesce(public.current_role_name() = 'admin', false);
 $$;
@@ -23,7 +23,7 @@ $$;
 -- New auth user → profile row (always staff; admins are promoted explicitly).
 create or replace function public.handle_new_user()
 returns trigger
-language plpgsql security definer set search_path = public
+language plpgsql security definer set search_path = public, extensions
 as $$
 begin
   insert into public.profiles (id, name, email)
@@ -91,7 +91,7 @@ create trigger rooms_rotate_qr before update on public.rooms for each row execut
 -- -----------------------------------------------------------------------------
 create or replace function public.resolve_room_by_qr(token text)
 returns uuid
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = public, extensions
 as $$
   select id from public.rooms where qr_token = token and is_active;
 $$;
@@ -100,7 +100,7 @@ grant execute on function public.resolve_room_by_qr to authenticated;
 
 create or replace function public.room_qr_token(room uuid)
 returns text
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = public, extensions
 as $$
   select qr_token from public.rooms where id = room and public.is_admin();
 $$;
@@ -110,7 +110,7 @@ grant execute on function public.room_qr_token to authenticated;
 -- Staff see the fingerprint of the current QR of their rooms (for offline matching).
 create or replace function public.room_qr_fingerprint(room uuid)
 returns text
-language sql stable security definer set search_path = public
+language sql stable security definer set search_path = public, extensions
 as $$
   select encode(digest(qr_token, 'sha256'), 'hex') from public.rooms r
    where r.id = room
@@ -159,14 +159,14 @@ create trigger scans_guard before insert or update on public.scans for each row 
 -- -----------------------------------------------------------------------------
 create or replace function public.audit_hash(
   p_prev text, p_id bigint, p_scan uuid, p_actor uuid, p_action text, p_payload jsonb, p_at timestamptz)
-returns text language sql immutable as $$
+returns text language sql immutable set search_path = public, extensions as $$
   select encode(digest(concat_ws('|',
     p_prev, p_id::text, coalesce(p_scan::text, '-'), coalesce(p_actor::text, '-'), p_action,
     p_payload::text, (extract(epoch from p_at) * 1000000)::bigint::text), 'sha256'), 'hex');
 $$;
 
 create or replace function public.audit_chain()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql security definer set search_path = public, extensions as $$
 begin
   -- Serialise writers so two rows can never claim the same predecessor.
   perform pg_advisory_xact_lock(hashtext('public.audit_log'));
@@ -192,7 +192,7 @@ create trigger audit_log_no_truncate before truncate on public.audit_log
 
 -- Every cleaning and every attached photo lands in the chain automatically.
 create or replace function public.audit_scan()
-returns trigger language plpgsql security definer set search_path = public as $$
+returns trigger language plpgsql security definer set search_path = public, extensions as $$
 begin
   if tg_op = 'INSERT' then
     insert into public.audit_log (scan_id, actor_id, action, payload, prev_hash, hash)
@@ -212,7 +212,7 @@ create trigger scans_audit after insert or update on public.scans for each row e
 -- Verify the full chain. Returns the first broken row, if any.
 create or replace function public.verify_audit_chain()
 returns table (checked bigint, valid boolean, broken_id bigint, head_hash text)
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = public, extensions as $$
 declare
   r record; prev text := repeat('0', 64); n bigint := 0;
 begin
